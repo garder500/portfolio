@@ -1,86 +1,79 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" fill="none">
   <defs>
-    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.2" fill="#252B34" />
+    <pattern id="squareGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#181A22" stroke-width="1" />
     </pattern>
-    <radialGradient id="centerGlow" cx="50%" cy="50%" r="45%">
-      <stop offset="0%" stop-color="#FACC15" stop-opacity="0.18" />
-      <stop offset="60%" stop-color="#FACC15" stop-opacity="0.04" />
-      <stop offset="100%" stop-color="#0E1013" stop-opacity="0" />
+    <radialGradient id="bibiGlow" cx="18%" cy="68%" r="32%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#0B0C10" stop-opacity="0" />
     </radialGradient>
-    <linearGradient id="trackGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FACC15" stop-opacity="0.25" />
-      <stop offset="50%" stop-color="#FACC15" stop-opacity="1" />
-      <stop offset="100%" stop-color="#4ADE80" stop-opacity="0.85" />
-    </linearGradient>
   </defs>
 
-  <!-- Base & Dot Grid -->
-  <rect width="1200" height="675" fill="#0E1013" />
-  <rect width="1200" height="675" fill="url(#dotGrid)" />
-  <rect width="1200" height="675" fill="url(#centerGlow)" />
+  <!-- Base & Square Grid -->
+  <rect width="1200" height="630" fill="#0B0C10" />
+  <rect width="1200" height="630" fill="url(#squareGrid)" />
+  <rect width="1200" height="630" fill="url(#bibiGlow)" />
 
-  <!-- Outer Tactical Frame Corners -->
-  <path d="M40 72 V40 H72" stroke="#FACC15" stroke-width="2" />
-  <path d="M1128 40 H1160 V72" stroke="#2C323B" stroke-width="2" />
-  <path d="M40 603 V635 H72" stroke="#2C323B" stroke-width="2" />
-  <path d="M1128 635 H1160 V603" stroke="#FACC15" stroke-width="2" />
+  <!-- Top Header -->
+  <text x="68" y="68" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" font-weight="600" letter-spacing="4">BOT CREATOR // ENGINEERING</text>
 
-  <!-- Connection Tracks -->
-  <path d="M370 338 H492" stroke="url(#trackGrad)" stroke-width="2.5" stroke-dasharray="6 6" />
-  <path d="M708 338 H830" stroke="url(#trackGrad)" stroke-width="2.5" />
-  <circle cx="430" cy="338" r="4" fill="#FACC15" />
-  <circle cx="770" cy="338" r="4" fill="#4ADE80" />
+  <rect x="900" y="34" width="230" height="48" fill="#7C3AED" />
+  <text x="1015" y="65" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" font-weight="700" letter-spacing="1.5">AI COPILOT</text>
 
-  <!-- LEFT MODULE: COPILOT // LLM -->
-  <g transform="translate(88, 198)">
-    <rect width="282" height="280" rx="12" fill="#16191E" stroke="#2C323B" stroke-width="1.5" />
-    <rect x="16" y="16" width="250" height="32" rx="6" fill="#1F242B" />
-    <circle cx="32" cy="32" r="4" fill="#FACC15" />
-    <text x="46" y="36" fill="#94A0AD" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" letter-spacing="1.5">COPILOT // LLM</text>
+  <!-- Left: BIBI Pixel Mascot + AI Spark -->
+  <g transform="translate(68, 305)">
+    <!-- Subtle AI Spark -->
+    <rect x="195" y="-26" width="14" height="14" fill="#A78BFA" />
+    <rect x="215" y="-42" width="10" height="10" fill="#7C3AED" />
 
-    <!-- Prompt Lines -->
-    <rect x="20" y="72" width="160" height="10" rx="4" fill="#F3F5F7" fill-opacity="0.85" />
-    <rect x="20" y="94" width="220" height="8" rx="4" fill="#94A0AD" fill-opacity="0.4" />
-    <rect x="20" y="112" width="190" height="8" rx="4" fill="#94A0AD" fill-opacity="0.3" />
+    <!-- Pixel Silhouette (12x12 grid scaled x20) -->
+    <rect x="40" y="20" width="160" height="20" fill="#A78BFA" />
+    <rect x="20" y="40" width="200" height="20" fill="#A78BFA" />
+    <rect x="0" y="60" width="240" height="140" fill="#A78BFA" />
+    <rect x="20" y="200" width="200" height="20" fill="#A78BFA" />
+    <rect x="40" y="220" width="160" height="20" fill="#A78BFA" />
 
-    <!-- AI Token Bars -->
-    <rect x="20" y="150" width="242" height="44" rx="8" fill="#1F242B" stroke="#2C323B" stroke-width="1" />
-    <rect x="34" y="168" width="90" height="8" rx="4" fill="#FACC15" />
-    <rect x="134" y="168" width="54" height="8" rx="4" fill="#FACC15" fill-opacity="0.45" />
-
-    <rect x="20" y="212" width="110" height="36" rx="8" fill="#FACC15" fill-opacity="0.12" stroke="#FACC15" stroke-opacity="0.5" stroke-width="1" />
-    <text x="36" y="234" fill="#FACC15" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">PROMPT →</text>
+    <!-- Eyes -->
+    <rect x="58" y="108" width="36" height="40" fill="#0B0C10" />
+    <rect x="142" y="108" width="36" height="40" fill="#0B0C10" />
   </g>
 
-  <!-- CENTER MODULE: AI GATEWAY PRISM -->
-  <g transform="translate(600, 338)">
-    <circle r="118" stroke="#2C323B" stroke-width="1.5" stroke-dasharray="4 8" />
-    <circle r="92" fill="#16191E" stroke="#FACC15" stroke-opacity="0.55" stroke-width="2" />
-    <polygon points="0,-58 50,-29 50,29 0,58 -50,29 -50,-29" fill="#1F242B" stroke="#FACC15" stroke-width="2" />
-    <polygon points="0,-28 24,-14 24,14 0,28 -24,14 -24,-14" fill="#FACC15" fill-opacity="0.2" stroke="#FACC15" stroke-width="1.5" />
-    <circle r="6" fill="#FACC15" />
-    <text x="0" y="146" text-anchor="middle" fill="#FACC15" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" letter-spacing="2">AI GATEWAY</text>
-  </g>
+  <!-- Right: Signature Speech-Bubble Card -->
+  <!-- Offset Purple Shadow -->
+  <rect x="364" y="124" width="778" height="398" fill="#7C3AED" />
 
-  <!-- RIGHT MODULE: BDFD RUNTIME -->
-  <g transform="translate(830, 198)">
-    <rect width="282" height="280" rx="12" fill="#16191E" stroke="#2C323B" stroke-width="1.5" />
-    <rect x="16" y="16" width="250" height="32" rx="6" fill="#1F242B" />
-    <circle cx="32" cy="32" r="4" fill="#4ADE80" />
-    <text x="46" y="36" fill="#94A0AD" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" letter-spacing="1.5">BDFD RUNTIME</text>
+  <!-- Main Card -->
+  <rect x="352" y="112" width="778" height="398" fill="#0E1016" stroke="#E2E8F0" stroke-width="2" />
 
-    <!-- $function Blocks -->
-    <rect x="20" y="68" width="242" height="48" rx="8" fill="#1F242B" stroke="#2C323B" stroke-width="1" />
-    <circle cx="38" cy="92" r="4" fill="#4ADE80" />
-    <text x="52" y="96" fill="#F3F5F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">$if[...]</text>
+  <!-- Speech Bubble Tail -->
+  <polygon points="352,372 326,392 352,412" fill="#0E1016" />
+  <polyline points="352,372 326,392 352,412" fill="none" stroke="#E2E8F0" stroke-width="2" />
+  <line x1="352" y1="374" x2="352" y2="410" stroke="#0E1016" stroke-width="3" />
 
-    <rect x="20" y="130" width="242" height="48" rx="8" fill="#1F242B" stroke="#FACC15" stroke-opacity="0.45" stroke-width="1" />
-    <circle cx="38" cy="154" r="4" fill="#FACC15" />
-    <text x="52" y="158" fill="#F3F5F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">$sendMessage[...]</text>
+  <!-- Card Content -->
+  <text x="400" y="176" fill="#A78BFA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" font-weight="700" letter-spacing="1.5">BIBI_AI // GATEWAY</text>
 
-    <rect x="20" y="192" width="242" height="48" rx="8" fill="#1F242B" stroke="#2C323B" stroke-width="1" />
-    <circle cx="38" cy="216" r="4" fill="#4ADE80" />
-    <text x="52" y="220" fill="#F3F5F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">$embed[...]</text>
+  <text x="400" y="246" fill="#FFFFFF" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="56" font-weight="800" letter-spacing="-1">AI Copilot &amp;</text>
+  <text x="400" y="314" fill="#FFFFFF" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="56" font-weight="800" letter-spacing="-1">
+    BDFD <tspan fill="#A78BFA">parity.</tspan>
+  </text>
+
+  <text x="400" y="368" fill="#94A3B8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="23" font-weight="400">
+    Cloudflare AI Gateway + custom BDFD engine.
+  </text>
+
+  <!-- Signature Outlined Tag Boxes -->
+  <g transform="translate(400, 416)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700" fill="#FFFFFF">
+    <rect x="0" y="0" width="134" height="34" fill="#0B0C10" stroke="#8B5CF6" stroke-width="1.5" />
+    <text x="67" y="23" text-anchor="middle">CLOUDFLARE</text>
+
+    <rect x="148" y="0" width="134" height="34" fill="#0B0C10" stroke="#8B5CF6" stroke-width="1.5" />
+    <text x="215" y="23" text-anchor="middle">AI GATEWAY</text>
+
+    <rect x="296" y="0" width="76" height="34" fill="#0B0C10" stroke="#8B5CF6" stroke-width="1.5" />
+    <text x="334" y="23" text-anchor="middle">BDFD</text>
+
+    <rect x="386" y="0" width="106" height="34" fill="#0B0C10" stroke="#8B5CF6" stroke-width="1.5" />
+    <text x="439" y="23" text-anchor="middle">COPILOT</text>
   </g>
 </svg>
