@@ -18,7 +18,7 @@ const posts = (await getCollection('blog')).sort(
 
 <div class="max-w-5xl mx-auto px-5 sm:px-8 py-12 space-y-10">
   <div class="space-y-3 pb-8 border-b border-[var(--p-border)]">
-    <a href={homeHref} class="text-xs font-semibold text-[var(--p-accent)] hover:underline">
+    <a href={homeHref} class="text-xs font-semibold text-[var(--p-accent-text)] hover:underline">
       {t.blog.backToHome}
     </a>
     <h1 class="font-serif-editorial text-3xl sm:text-4xl font-bold">{t.blog.pageTitle}</h1>
@@ -48,15 +48,15 @@ const posts = (await getCollection('blog')).sort(
                 {post.data.date.toLocaleDateString(dateLocale, { year: 'numeric', month: 'long', day: 'numeric' })}
               </time>
               {post.data.tags.map((tag) => (
-                <span class="px-2 py-0.5 rounded bg-[var(--p-subtle)] text-[var(--p-accent)] font-medium">{tag}</span>
+                <span class="px-2 py-0.5 rounded bg-[var(--p-subtle)] text-[var(--p-accent-text)] font-medium">{tag}</span>
               ))}
             </div>
-            <h2 class="font-serif-editorial text-xl font-bold group-hover:text-[var(--p-accent)] transition-colors">
+            <h2 class="font-serif-editorial text-xl font-bold group-hover:text-[var(--p-accent-text)] transition-colors">
               {post.data.title}
             </h2>
             <p class="text-xs text-[var(--p-muted)] leading-relaxed">{post.data.description}</p>
           </div>
-          <span class="text-xs font-semibold text-[var(--p-accent)]">{t.blog.readArticle}</span>
+          <span class="text-xs font-semibold text-[var(--p-accent-text)]">{t.blog.readArticle}</span>
         </div>
       </a>
     ))}

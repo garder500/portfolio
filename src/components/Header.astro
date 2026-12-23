@@ -17,8 +17,9 @@ const enHref = lang === 'en' ? (isBlog ? '/en/blog/' : '/en/') : alternateHref;
 
 <header class="sticky top-0 z-40 border-b border-[var(--p-border)] bg-[var(--p-bg)]/95 backdrop-blur-sm">
   <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-    <a href={homeBase} class="font-serif-editorial text-xl font-bold tracking-tight shrink-0">
-      Jérémy Soler
+    <a href={homeBase} class="inline-flex items-center gap-2.5 font-serif-editorial text-xl font-bold tracking-tight shrink-0">
+      <span class="w-1.5 h-5 rounded-xs bg-[var(--p-accent)]" aria-hidden="true"></span>
+      <span>Jérémy Soler</span>
     </a>
 
     <!-- Desktop Nav -->
@@ -54,7 +55,7 @@ const enHref = lang === 'en' ? (isBlog ? '/en/blog/' : '/en/') : alternateHref;
 
       <a
         href={`${homeBase}#contact`}
-        class="px-3.5 py-2 rounded-lg bg-[var(--p-accent)] hover:bg-[var(--p-accent-hover)] text-white font-semibold transition-colors"
+        class="px-3.5 py-2 rounded-lg bg-[var(--p-accent)] hover:bg-[var(--p-accent-hover)] text-[var(--p-accent-fg)] font-semibold transition-colors"
       >
         {t.nav.contact}
       </a>
@@ -111,7 +112,7 @@ const enHref = lang === 'en' ? (isBlog ? '/en/blog/' : '/en/') : alternateHref;
     <div class="pt-3">
       <a
         href={`${homeBase}#contact`}
-        class="mobile-nav-link block w-full text-center px-4 py-2.5 rounded-lg bg-[var(--p-accent)] text-white text-xs font-semibold"
+        class="mobile-nav-link block w-full text-center px-4 py-2.5 rounded-lg bg-[var(--p-accent)] text-[var(--p-accent-fg)] text-xs font-semibold"
       >
         {t.nav.contact}
       </a>

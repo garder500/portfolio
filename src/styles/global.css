@@ -1,28 +1,32 @@
 @import "tailwindcss";
 
 :root {
-  --p-bg: #FAF8F5;
+  --p-bg: #F4F5F2;
   --p-surface: #FFFFFF;
-  --p-subtle: #F3EFE7;
-  --p-border: #E6E2DA;
-  --p-text: #141413;
-  --p-muted: #57534E;
-  --p-accent: #D95D39;
-  --p-accent-hover: #C24E2C;
+  --p-subtle: #E9ECE6;
+  --p-border: #D4D8CF;
+  --p-text: #121518;
+  --p-muted: #525B63;
+  --p-accent: #EAB308;
+  --p-accent-hover: #CA9A04;
+  --p-accent-fg: #121518;
+  --p-accent-text: #9A7600;
   --p-avail-bg: #DCFCE7;
   --p-avail-border: #BBF7D0;
   --p-avail-text: #15803D;
 }
 
 html.dark {
-  --p-bg: #161513;
-  --p-surface: #1F1D1A;
-  --p-subtle: #292622;
-  --p-border: #332F2A;
-  --p-text: #F5F2EB;
-  --p-muted: #A8A29E;
-  --p-accent: #E56B47;
-  --p-accent-hover: #D95D39;
+  --p-bg: #0E1013;
+  --p-surface: #16191E;
+  --p-subtle: #1F242B;
+  --p-border: #2C323B;
+  --p-text: #F3F5F7;
+  --p-muted: #94A0AD;
+  --p-accent: #FACC15;
+  --p-accent-hover: #EAB308;
+  --p-accent-fg: #111317;
+  --p-accent-text: #FACC15;
   --p-avail-bg: rgba(20, 83, 45, 0.35);
   --p-avail-border: rgba(74, 222, 128, 0.3);
   --p-avail-text: #4ADE80;
@@ -34,6 +38,8 @@ html {
 
 body {
   background-color: var(--p-bg);
+  background-image: radial-gradient(var(--p-border) 1px, transparent 1px);
+  background-size: 22px 22px;
   color: var(--p-text);
   transition: background-color 200ms ease, color 200ms ease;
 }
@@ -109,7 +115,7 @@ body {
 }
 
 .prose-editorial a {
-  color: var(--p-accent);
+  color: var(--p-accent-text);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
