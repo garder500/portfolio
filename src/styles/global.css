@@ -119,3 +119,30 @@ body {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+.prose-editorial strong {
+  color: var(--p-text);
+  font-weight: 600;
+}
+
+.prose-editorial ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin-bottom: 1.25rem;
+  color: var(--p-muted);
+}
+
+.prose-editorial blockquote {
+  border-left: 3px solid var(--p-accent);
+  background-color: var(--p-subtle);
+  padding: 0.75rem 1rem;
+  border-radius: 0 0.5rem 0.5rem 0;
+  margin-bottom: 1.25rem;
+  color: var(--p-text);
+}
+
+.prose-editorial hr {
+  border: none;
+  border-top: 1px solid var(--p-border);
+  margin: 2rem 0;
+}
