@@ -1,0 +1,170 @@
+---
+import { TRANSLATIONS, type Lang } from '../i18n/translations';
+
+interface Props {
+  lang: Lang;
+  alternateHref: string;
+  isBlog?: boolean;
+}
+
+const { lang, alternateHref, isBlog = false } = Astro.props;
+const t = TRANSLATIONS[lang];
+const homeBase = lang === 'fr' ? '/' : '/en/';
+const blogHref = lang === 'fr' ? '/blog/' : '/en/blog/';
+const frHref = lang === 'fr' ? (isBlog ? '/blog/' : '/') : alternateHref;
+const enHref = lang === 'en' ? (isBlog ? '/en/blog/' : '/en/') : alternateHref;
+---
+
+<header class="sticky top-0 z-40 border-b border-[var(--p-border)] bg-[var(--p-bg)]/95 backdrop-blur-sm">
+  <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+    <a href={homeBase} class="font-serif-editorial text-xl font-bold tracking-tight shrink-0">
+      Jérémy Soler
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden md:flex items-center gap-5 text-xs font-medium text-[var(--p-muted)]" aria-label="Navigation principale">
+      <a href={`${homeBase}#projets`} class="hover:text-[var(--p-text)] transition-colors">{t.nav.projects}</a>
+      <a href={`${homeBase}#parcours`} class="hover:text-[var(--p-text)] transition-colors">{t.nav.experience}</a>
+      <a href={`${homeBase}#stack`} class="hover:text-[var(--p-text)] transition-colors">{t.nav.stack}</a>
+      <a href={blogHref} class="hover:text-[var(--p-text)] transition-colors">{t.nav.blog}</a>
+
+      <div class="inline-flex items-center rounded-lg border border-[var(--p-border)] bg-[var(--p-surface)] p-0.5">
+        <a
+          href={frHref}
+          class={`px-2 py-1 rounded text-xs transition-colors ${lang === 'fr' ? 'font-semibold bg-[var(--p-subtle)] text-[var(--p-text)]' : 'font-medium text-[var(--p-muted)] hover:text-[var(--p-text)]'}`}
+        >
+          FR
+        </a>
+        <a
+          href={enHref}
+          class={`px-2 py-1 rounded text-xs transition-colors ${lang === 'en' ? 'font-semibold bg-[var(--p-subtle)] text-[var(--p-text)]' : 'font-medium text-[var(--p-muted)] hover:text-[var(--p-text)]'}`}
+        >
+          EN
+        </a>
+      </div>
+
+      <button
+        type="button"
+        class="theme-toggle-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[var(--p-border)] bg-[var(--p-surface)] text-xs font-medium text-[var(--p-text)] hover:border-[var(--p-accent)] transition-colors cursor-pointer"
+        aria-label="Toggle theme"
+      >
+        <span class="theme-icon">☀</span>
+        <span class="theme-label" data-light={t.nav.themeLight} data-dark={t.nav.themeDark}>{t.nav.themeLight}</span>
+      </button>
+
+      <a
+        href={`${homeBase}#contact`}
+        class="px-3.5 py-2 rounded-lg bg-[var(--p-accent)] hover:bg-[var(--p-accent-hover)] text-white font-semibold transition-colors"
+      >
+        {t.nav.contact}
+      </a>
+    </nav>
+
+    <!-- Mobile Controls -->
+    <div class="flex md:hidden items-center gap-2 shrink-0">
+      <div class="inline-flex items-center rounded-lg border border-[var(--p-border)] bg-[var(--p-surface)] p-0.5">
+        <a
+          href={frHref}
+          class={`px-2 py-1 rounded text-xs ${lang === 'fr' ? 'font-semibold bg-[var(--p-subtle)] text-[var(--p-text)]' : 'font-medium text-[var(--p-muted)]'}`}
+        >
+          FR
+        </a>
+        <a
+          href={enHref}
+          class={`px-2 py-1 rounded text-xs ${lang === 'en' ? 'font-semibold bg-[var(--p-subtle)] text-[var(--p-text)]' : 'font-medium text-[var(--p-muted)]'}`}
+        >
+          EN
+        </a>
+      </div>
+
+      <button
+        type="button"
+        class="theme-toggle-btn w-9 h-9 inline-flex items-center justify-center rounded-lg border border-[var(--p-border)] bg-[var(--p-surface)] text-xs text-[var(--p-text)] cursor-pointer"
+        aria-label="Toggle theme"
+      >
+        <span class="theme-icon">☀</span>
+      </button>
+
+      <button
+        type="button"
+        id="mobile-menu-btn"
+        class="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-[var(--p-border)] bg-[var(--p-surface)] text-[var(--p-text)] cursor-pointer"
+        aria-label="Menu"
+        aria-expanded="false"
+      >
+        <svg id="hamburger-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="close-icon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-drawer" class="hidden md:hidden border-t border-[var(--p-border)] bg-[var(--p-surface)] px-5 py-4 space-y-1">
+    <a href={`${homeBase}#projets`} class="mobile-nav-link block py-3 border-b border-[var(--p-border)] text-sm font-medium text-[var(--p-text)]">{t.nav.projects}</a>
+    <a href={`${homeBase}#parcours`} class="mobile-nav-link block py-3 border-b border-[var(--p-border)] text-sm font-medium text-[var(--p-text)]">{t.nav.experience}</a>
+    <a href={`${homeBase}#stack`} class="mobile-nav-link block py-3 border-b border-[var(--p-border)] text-sm font-medium text-[var(--p-text)]">{t.nav.stack}</a>
+    <a href={blogHref} class="mobile-nav-link block py-3 text-sm font-medium text-[var(--p-text)]">{t.nav.blog}</a>
+    <div class="pt-3">
+      <a
+        href={`${homeBase}#contact`}
+        class="mobile-nav-link block w-full text-center px-4 py-2.5 rounded-lg bg-[var(--p-accent)] text-white text-xs font-semibold"
+      >
+        {t.nav.contact}
+      </a>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    function syncThemeUI() {
+      const isDark = document.documentElement.classList.contains('dark');
+      document.querySelectorAll('.theme-icon').forEach(function (el) {
+        el.textContent = isDark ? '☾' : '☀';
+      });
+      document.querySelectorAll('.theme-label').forEach(function (el) {
+        el.textContent = isDark ? (el.dataset.dark || 'Dark') : (el.dataset.light || 'Light');
+      });
+    }
+
+    syncThemeUI();
+
+    document.querySelectorAll('.theme-toggle-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try {
+          localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+        syncThemeUI();
+      });
+    });
+
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const drawer = document.getElementById('mobile-drawer');
+    const hamIcon = document.getElementById('hamburger-icon');
+    const closeIcon = document.getElementById('close-icon');
+
+    function setDrawer(open) {
+      if (!drawer || !menuBtn || !hamIcon || !closeIcon) return;
+      drawer.classList.toggle('hidden', !open);
+      hamIcon.classList.toggle('hidden', open);
+      closeIcon.classList.toggle('hidden', !open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+    }
+
+    if (menuBtn && drawer) {
+      menuBtn.addEventListener('click', function () {
+        setDrawer(drawer.classList.contains('hidden'));
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+        link.addEventListener('click', function () {
+          setDrawer(false);
+        });
+      });
+    }
+  })();
+</script>

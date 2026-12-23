@@ -1,0 +1,67 @@
+---
+import { PROFILE } from '../data/portfolio';
+import { TRANSLATIONS, type Lang } from '../i18n/translations';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = TRANSLATIONS[lang];
+const year = new Date().getFullYear();
+---
+
+<footer id="contact" class="border-t border-[var(--p-border)] mt-16">
+  <div class="max-w-5xl mx-auto px-5 sm:px-8 py-12 space-y-8">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      <div>
+        <h2 class="font-serif-editorial text-2xl font-bold mb-1">{t.footer.title}</h2>
+        <p class="text-xs text-[var(--p-muted)]">{t.footer.subtitle}</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          class="copy-email-btn px-4 py-2.5 rounded-lg bg-[var(--p-accent)] hover:bg-[var(--p-accent-hover)] text-white text-xs font-semibold transition-colors cursor-pointer"
+          data-email={PROFILE.email}
+          data-copied={t.hero.emailCopied}
+        >
+          {PROFILE.email}
+        </button>
+        <a
+          href={PROFILE.cvHref}
+          class="px-4 py-2.5 rounded-lg bg-[var(--p-surface)] border border-[var(--p-border)] text-xs font-semibold hover:border-[var(--p-accent)] transition-colors"
+        >
+          {t.hero.cv}
+        </a>
+      </div>
+    </div>
+
+    <div class="pt-6 border-t border-[var(--p-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[var(--p-muted)]">
+      <span>© {year} {PROFILE.name}. {t.footer.rights}</span>
+      <div class="flex items-center gap-4 font-mono-tech">
+        <a href={PROFILE.socials.github} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--p-text)] transition-colors">GitHub</a>
+        <a href={PROFILE.socials.linkedin} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--p-text)] transition-colors">LinkedIn</a>
+        <a href={PROFILE.socials.x} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--p-text)] transition-colors">X ({PROFILE.handle})</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('.copy-email-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const email = btn.dataset.email || 'contact@jeremysoler.com';
+        const copiedText = btn.dataset.copied || 'Email copié ✓';
+        const original = btn.textContent;
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(email).catch(function () {});
+        }
+        btn.textContent = copiedText;
+        setTimeout(function () {
+          btn.textContent = original;
+        }, 1800);
+      });
+    });
+  })();
+</script>

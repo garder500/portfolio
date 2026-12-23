@@ -1,0 +1,64 @@
+---
+import { getCollection } from 'astro:content';
+import { TRANSLATIONS, type Lang } from '../i18n/translations';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = TRANSLATIONS[lang];
+const homeHref = lang === 'fr' ? '/' : '/en/';
+const dateLocale = lang === 'fr' ? 'fr-FR' : 'en-US';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+---
+
+<div class="max-w-5xl mx-auto px-5 sm:px-8 py-12 space-y-10">
+  <div class="space-y-3 pb-8 border-b border-[var(--p-border)]">
+    <a href={homeHref} class="text-xs font-semibold text-[var(--p-accent)] hover:underline">
+      {t.blog.backToHome}
+    </a>
+    <h1 class="font-serif-editorial text-3xl sm:text-4xl font-bold">{t.blog.pageTitle}</h1>
+    <p class="text-sm text-[var(--p-muted)] max-w-2xl leading-relaxed">{t.blog.pageSubtitle}</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    {posts.map((post) => (
+      <a
+        href={`/blog/${post.id}/`}
+        class="group bg-[var(--p-surface)] border border-[var(--p-border)] hover:border-[var(--p-accent)] rounded-2xl overflow-hidden flex flex-col transition-colors"
+      >
+        {post.data.thumbnail && (
+          <div class="aspect-[16/9] bg-[var(--p-subtle)] border-b border-[var(--p-border)] overflow-hidden">
+            <img
+              src={post.data.thumbnail}
+              alt={post.data.title}
+              class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+              loading="lazy"
+            />
+          </div>
+        )}
+        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--p-muted)]">
+              <time datetime={post.data.date.toISOString()}>
+                {post.data.date.toLocaleDateString(dateLocale, { year: 'numeric', month: 'long', day: 'numeric' })}
+              </time>
+              {post.data.tags.map((tag) => (
+                <span class="px-2 py-0.5 rounded bg-[var(--p-subtle)] text-[var(--p-accent)] font-medium">{tag}</span>
+              ))}
+            </div>
+            <h2 class="font-serif-editorial text-xl font-bold group-hover:text-[var(--p-accent)] transition-colors">
+              {post.data.title}
+            </h2>
+            <p class="text-xs text-[var(--p-muted)] leading-relaxed">{post.data.description}</p>
+          </div>
+          <span class="text-xs font-semibold text-[var(--p-accent)]">{t.blog.readArticle}</span>
+        </div>
+      </a>
+    ))}
+  </div>
+</div>

@@ -1,0 +1,17 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BlogListPage from '../../components/BlogListPage.astro';
+import { TRANSLATIONS } from '../../i18n/translations';
+
+const t = TRANSLATIONS.fr;
+---
+
+<Layout
+  title={`${t.blog.pageTitle} — Jérémy Soler`}
+  description={t.blog.pageSubtitle}
+  lang="fr"
+  alternateHref="/en/blog/"
+  isBlog={true}
+>
+  <BlogListPage lang="fr" />
+</Layout>

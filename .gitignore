@@ -1,9 +1,7 @@
-_site
-.sass-cache
-.jekyll-cache
-.jekyll-metadata
-vendor
+dist/
+.astro/
+node_modules/
+.DS_Store
 .devenv
 .direnv
-node_modules/
 .devenv.flake.nix

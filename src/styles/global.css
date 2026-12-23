@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+:root {
+  --p-bg: #FAF8F5;
+  --p-surface: #FFFFFF;
+  --p-subtle: #F3EFE7;
+  --p-border: #E6E2DA;
+  --p-text: #141413;
+  --p-muted: #57534E;
+  --p-accent: #D95D39;
+  --p-accent-hover: #C24E2C;
+  --p-avail-bg: #DCFCE7;
+  --p-avail-border: #BBF7D0;
+  --p-avail-text: #15803D;
+}
+
+html.dark {
+  --p-bg: #161513;
+  --p-surface: #1F1D1A;
+  --p-subtle: #292622;
+  --p-border: #332F2A;
+  --p-text: #F5F2EB;
+  --p-muted: #A8A29E;
+  --p-accent: #E56B47;
+  --p-accent-hover: #D95D39;
+  --p-avail-bg: rgba(20, 83, 45, 0.35);
+  --p-avail-border: rgba(74, 222, 128, 0.3);
+  --p-avail-text: #4ADE80;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--p-bg);
+  color: var(--p-text);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.font-serif-editorial {
+  font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+.font-mono-tech {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+/* Editorial Markdown Prose */
+.prose-editorial h2 {
+  font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  color: var(--p-text);
+}
+
+.prose-editorial h3 {
+  font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--p-text);
+}
+
+.prose-editorial p {
+  margin-bottom: 1rem;
+  line-height: 1.75;
+  color: var(--p-muted);
+}
+
+.prose-editorial ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 1.25rem;
+  color: var(--p-muted);
+}
+
+.prose-editorial li {
+  margin-bottom: 0.4rem;
+  line-height: 1.7;
+}
+
+.prose-editorial code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.875em;
+  background-color: var(--p-subtle);
+  border: 1px solid var(--p-border);
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.375rem;
+  color: var(--p-text);
+}
+
+.prose-editorial pre {
+  background-color: var(--p-subtle);
+  border: 1px solid var(--p-border);
+  padding: 1rem;
+  border-radius: 0.75rem;
+  overflow-x: auto;
+  margin-bottom: 1.25rem;
+}
+
+.prose-editorial pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.prose-editorial a {
+  color: var(--p-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
