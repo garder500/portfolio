@@ -6,7 +6,7 @@ tags:
   - IA
   - Cloudflare
   - Bot Creator
-thumbnail: /images/projects/bot-creator.png
+thumbnail: /images/blog/ai-copilot-cloudflare-bdfd.svg
 author: Jérémy Soler
 category: engineering
 ---
